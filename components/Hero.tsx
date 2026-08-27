@@ -27,7 +27,7 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent" />
 
-      <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-6 pb-16 pt-32 text-center sm:py-24">
+      <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-6 pb-16 pt-32 text-center sm:pb-24 sm:pt-24">
         <h1 className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-5xl font-black leading-[1.05] tracking-tight text-white drop-shadow-md sm:text-7xl lg:text-8xl">
           <span>Купуємо</span>
           <WheatIcon className="animate-sway h-11 w-auto text-amber sm:h-16 lg:h-[4.25rem]" />
@@ -46,7 +46,7 @@ export default function Hero() {
           <IconArrowRight className="h-5 w-5" />
         </a>
 
-        <div className="z-10 mb-4 mt-14 grid w-full max-w-5xl grid-cols-2 items-center justify-center gap-4 sm:mb-6 sm:mt-12 md:grid-cols-4 md:gap-0 md:divide-x md:divide-white/20">
+        <div className="z-10 mb-2 mt-8 grid w-full max-w-5xl grid-cols-2 items-center justify-center gap-4 sm:mb-3 sm:mt-8 md:grid-cols-4 md:gap-0 md:divide-x md:divide-white/20">
           {stats.map((stat) => (
             <div
               key={stat.label}

@@ -86,13 +86,13 @@ export default function Navbar() {
         style={{ gridTemplateRows: menuOpen ? "1fr" : "0fr" }}
       >
         <div className="overflow-hidden">
-          <nav className="flex flex-col gap-1 bg-[#2C3E2D] px-5 pb-5 pt-2 sm:px-8">
+          <nav className="flex flex-col gap-2 bg-[#2C3E2D] px-5 pb-5 pt-2 sm:px-8">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="antialiased rounded-lg px-3 py-3 text-base font-medium tracking-wide text-white transition-colors duration-200 hover:bg-white/10"
+                className="antialiased rounded-full bg-white/10 px-4 py-3 text-center text-base font-medium tracking-wide text-white transition-colors duration-200 hover:bg-white/20 active:bg-white/25"
               >
                 {link.label}
               </a>
@@ -101,7 +101,7 @@ export default function Navbar() {
             <a
               href="tel:+380672866999"
               onClick={() => setMenuOpen(false)}
-              className="mt-2 flex items-center gap-2 rounded-lg px-3 py-3 text-base font-semibold text-white transition-colors duration-200 hover:bg-white/10"
+              className="mt-1 flex items-center justify-center gap-2 rounded-full bg-cream px-4 py-3 text-base font-semibold text-[#2C3E2D] transition-colors duration-200 hover:bg-white active:bg-white/90"
             >
               <IconPhoneCall className="h-4 w-4 shrink-0" />
               +380 67 286 69 99

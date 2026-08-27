@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Reveal from "./Reveal";
 import WheatIcon from "./icons/WheatIcon";
-import { IconCheck } from "./icons/Icons";
+import { IconCheck, IconChevronDown } from "./icons/Icons";
 
 const points = [
   "Працюємо офіційно з 2018 року",
@@ -12,6 +12,14 @@ const points = [
 export default function AboutUs() {
   return (
     <section id="about" className="bg-[#FAF6EC] px-6 py-12 md:py-16">
+      <div
+        aria-hidden
+        className="scroll-hint-arrow -mt-12 mb-3 flex flex-col items-center gap-1 text-[#8A7D6A] md:hidden"
+      >
+        <span className="text-xs tracking-wide">Гортайте далі</span>
+        <IconChevronDown className="h-4 w-4" />
+      </div>
+
       <div className="mx-auto grid max-w-6xl items-stretch gap-10 lg:grid-cols-2 lg:gap-16">
         <Reveal className="mx-auto max-w-2xl text-center lg:mx-0 lg:flex lg:max-w-none lg:flex-col lg:justify-center lg:text-left">
           <h2 className="font-heading text-2xl font-bold text-[#1B3B2B] md:text-3xl">

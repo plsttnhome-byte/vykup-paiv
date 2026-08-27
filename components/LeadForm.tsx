@@ -33,33 +33,18 @@ const REGIONS = [
 
 const CADASTRAL_PATTERN = /^\d{10}:\d{2}:\d{3}:\d{4}$/;
 
-function formatPhone(raw: string) {
-  const allDigits = raw.replace(/\D/g, "");
+// "+38" is a fixed, non-editable prefix. Everything the user types is
+// the 10-digit local number that follows it (e.g. "0672866999"), grouped
+// as 3-3-2-2. Together "+38" + these 10 digits reconstruct the full
+// valid "380672866999" international number.
+const PHONE_SUFFIX_TEMPLATE = " XXX XXX XX XX";
 
-  // the field always starts pre-filled with "+38" and that prefix is
-  // sticky — a shorter fragment (or backspacing past it) snaps back up
-  // to "+38" instead of going fully empty.
-  if (allDigits.length <= 2) return "+38";
-
-  let digits: string;
-  if (allDigits.startsWith("380")) {
-    // country code fully present — everything after it is the subscriber number
-    digits = allDigits.slice(3);
-  } else if (allDigits.startsWith("0")) {
-    // pasted/typed a local number like "0672866999" — drop the leading 0
-    digits = allDigits.slice(1);
-  } else {
-    digits = allDigits;
-  }
-  digits = digits.slice(0, 9);
-
-  let out = "+380";
-  if (digits.length > 0) {
-    out += ` (${digits.slice(0, 2)}` + (digits.length >= 2 ? ")" : "");
-  }
-  if (digits.length > 2) out += " " + digits.slice(2, 5);
-  if (digits.length > 5) out += " " + digits.slice(5, 7);
-  if (digits.length > 7) out += " " + digits.slice(7, 9);
+function formatPhoneSuffix(digits: string) {
+  let out = "";
+  if (digits.length > 0) out += digits.slice(0, 3);
+  if (digits.length > 3) out += " " + digits.slice(3, 6);
+  if (digits.length > 6) out += " " + digits.slice(6, 8);
+  if (digits.length > 8) out += " " + digits.slice(8, 10);
   return out;
 }
 
@@ -73,7 +58,10 @@ export default function LeadForm() {
   const [cadastral, setCadastral] = useState("");
   const [region, setRegion] = useState("");
   const [name, setName] = useState("");
-  const [phone, setPhone] = useState("+38");
+  const [phoneDigits, setPhoneDigits] = useState("");
+  const phoneSuffixDisplay =
+    phoneDigits.length > 0 ? " " + formatPhoneSuffix(phoneDigits) : "";
+  const phone = "+38" + phoneSuffixDisplay;
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -90,8 +78,7 @@ export default function LeadForm() {
     if (!region) {
       nextErrors.region = "Оберіть область";
     }
-    const phoneDigits = phone.replace(/\D/g, "");
-    if (phoneDigits.length !== 12) {
+    if (phoneDigits.length !== 10) {
       nextErrors.phone = "Введіть повний номер телефону";
     }
 
@@ -265,33 +252,100 @@ export default function LeadForm() {
                       >
                         Номер телефону
                       </label>
-                      <input
-                        id="phone"
-                        name="phone"
-                        type="tel"
-                        required
-                        autoComplete="tel"
-                        spellCheck={false}
-                        value={phone}
-                        onChange={(e) => {
-                          const newRaw = e.target.value;
-                          const oldDigits = phone.replace(/\D/g, "");
-                          const newRawDigits = newRaw.replace(/\D/g, "");
-                          // if the digit count didn't change but the string got
-                          // shorter, the user backspaced over a mask character
-                          // (e.g. the closing bracket) that just got regenerated —
-                          // drop the last real digit too so backspace never gets stuck
-                          const toFormat =
-                            newRaw.length < phone.length &&
-                            newRawDigits === oldDigits &&
-                            newRawDigits.length > 0
-                              ? newRawDigits.slice(0, -1)
-                              : newRaw;
-                          setPhone(formatPhone(toFormat));
-                        }}
-                        placeholder="+380 (XX) XXX-XX-XX"
-                        className={inputClass}
-                      />
+                      <div className="relative">
+                        <div
+                          aria-hidden
+                          className="pointer-events-none absolute inset-0 flex items-center whitespace-pre px-4 text-[16px]"
+                        >
+                          <span className="invisible">{phone}</span>
+                          <span className="text-ink-soft/50">
+                            {PHONE_SUFFIX_TEMPLATE.slice(
+                              phoneSuffixDisplay.length
+                            )}
+                          </span>
+                        </div>
+                        <input
+                          id="phone"
+                          name="phone"
+                          type="tel"
+                          required
+                          autoComplete="tel"
+                          spellCheck={false}
+                          value={phone}
+                          onKeyDown={(e) => {
+                            // the "+38" prefix (first 3 characters) is fixed —
+                            // never let backspace/delete touch it
+                            const caret = e.currentTarget.selectionStart ?? 0;
+                            if (
+                              caret < 3 &&
+                              (e.key === "Backspace" || e.key === "Delete")
+                            ) {
+                              e.preventDefault();
+                            }
+                          }}
+                          onChange={(e) => {
+                            const input = e.target;
+                            const raw = input.value;
+
+                            if (!raw.startsWith("+38")) {
+                              // the fixed "+38" prefix got cut into. None of
+                              // what's left is ever a real subscriber digit,
+                              // so snap the actual DOM value back immediately
+                              // rather than relying on a state change (which
+                              // React would skip if the digits didn't change).
+                              if (raw.length === 0) {
+                                // cleared in one action (select-all + delete)
+                                // — let the user start fresh, but "+38"
+                                // itself can never disappear
+                                setPhoneDigits("");
+                                input.value = "+38";
+                                return;
+                              }
+                              if (phone.startsWith(raw)) {
+                                // backspace ate into the prefix one
+                                // character at a time (e.g. "+38" -> "+3") —
+                                // restore exactly what was there before
+                                input.value = phone;
+                                return;
+                              }
+                              // otherwise the whole field was replaced
+                              // outright (e.g. pasted a number without
+                              // "+38") — read digits from what's actually
+                              // there instead of discarding it
+                              let pasted = raw.replace(/\D/g, "");
+                              if (pasted.startsWith("380")) {
+                                pasted = pasted.slice(3);
+                              } else if (pasted.startsWith("38")) {
+                                pasted = pasted.slice(2);
+                              }
+                              setPhoneDigits(pasted.slice(0, 10));
+                              return;
+                            }
+
+                            const afterPrefix = raw.slice(3);
+                            let newDigits = afterPrefix.replace(/\D/g, "");
+                            if (newDigits.startsWith("380")) {
+                              newDigits = newDigits.slice(3);
+                            }
+                            newDigits = newDigits.slice(0, 10);
+
+                            // if the digit count didn't change but the raw
+                            // string got shorter, the user backspaced over a
+                            // formatting space that just got regenerated —
+                            // drop the last real digit too so backspace
+                            // never gets stuck
+                            const toSet =
+                              raw.length < phone.length &&
+                              newDigits === phoneDigits &&
+                              newDigits.length > 0
+                                ? newDigits.slice(0, -1)
+                                : newDigits;
+
+                            setPhoneDigits(toSet);
+                          }}
+                          className={`${inputClass} relative bg-transparent`}
+                        />
+                      </div>
                       {errors.phone && (
                         <p className="mt-1.5 text-sm text-red-600">
                           {errors.phone}

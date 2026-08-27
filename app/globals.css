@@ -45,7 +45,42 @@ html {
 }
 
 [id] {
-  scroll-margin-top: 6rem;
+  scroll-margin-top: 61px;
+}
+
+@media (min-width: 1024px) {
+  [id] {
+    scroll-margin-top: 77px;
+  }
+}
+
+/* Per-section fine-tuning: these sections have real visible content
+   (the scroll-hint arrow, eyebrow labels) sitting close to their own
+   top edge, so the offset is pushed down only as far as it can go
+   before that content would end up hidden behind the fixed navbar. */
+#about {
+  scroll-margin-top: 133px;
+}
+
+#how,
+#guarantees,
+#faq {
+  scroll-margin-top: 8px;
+}
+
+@media (min-width: 1024px) {
+  #about {
+    scroll-margin-top: 125px;
+  }
+
+  #how,
+  #guarantees {
+    scroll-margin-top: 33px;
+  }
+
+  #faq {
+    scroll-margin-top: 21px;
+  }
 }
 
 .btn-primary {
@@ -199,6 +234,26 @@ html {
   animation: sway 4.5s ease-in-out infinite;
 }
 
+@keyframes hint-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.scroll-hint-arrow {
+  animation: hint-bounce 1.8s ease-in-out infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .scroll-hint-arrow:hover {
+    animation-play-state: paused;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -211,6 +266,10 @@ html {
   }
 
   .animate-sway {
+    animation: none !important;
+  }
+
+  .scroll-hint-arrow {
     animation: none !important;
   }
 
