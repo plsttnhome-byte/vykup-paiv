@@ -36,15 +36,10 @@ const CADASTRAL_PATTERN = /^\d{10}:\d{2}:\d{3}:\d{4}$/;
 function formatPhone(raw: string) {
   const allDigits = raw.replace(/\D/g, "");
 
-  // nothing typed yet — stay fully empty, no forced "+380"
-  if (allDigits.length === 0) return "";
-
-  // everything left is just a fragment of (or exactly) the bare country
-  // code with no real subscriber digit after it — e.g. the user backspaced
-  // their last digit, or only "3"/"38"/"380" exist so far. There's no real
-  // number content, so collapse all the way back to empty instead of
-  // leaving "+380" (or "38", "+3", etc.) dangling.
-  if ("380".startsWith(allDigits)) return "";
+  // the field always starts pre-filled with "+38" and that prefix is
+  // sticky — a shorter fragment (or backspacing past it) snaps back up
+  // to "+38" instead of going fully empty.
+  if (allDigits.length <= 2) return "+38";
 
   let digits: string;
   if (allDigits.startsWith("380")) {
@@ -78,7 +73,7 @@ export default function LeadForm() {
   const [cadastral, setCadastral] = useState("");
   const [region, setRegion] = useState("");
   const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
+  const [phone, setPhone] = useState("+38");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);

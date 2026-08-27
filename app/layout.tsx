@@ -1,6 +1,19 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Lora, Manrope } from "next/font/google";
 import "./globals.css";
+
+const setRealViewportHeightScript = `
+(function () {
+  function setVh() {
+    document.documentElement.style.setProperty("--vh", window.innerHeight * 0.01 + "px");
+  }
+  setVh();
+  window.addEventListener("orientationchange", function () {
+    setTimeout(setVh, 150);
+  });
+})();
+`;
 
 const lora = Lora({
   variable: "--font-lora",
@@ -25,8 +38,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="uk"
       className={`${lora.variable} ${manrope.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-cream text-ink">
+        <Script
+          id="set-real-viewport-height"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: setRealViewportHeightScript }}
+        />
         {children}
       </body>
     </html>
