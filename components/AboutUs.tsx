@@ -14,7 +14,7 @@ export default function AboutUs() {
     <section id="about" className="bg-[#FAF6EC] px-6 py-12 md:py-16">
       <div
         aria-hidden
-        className="scroll-hint-arrow -mt-12 mb-6 flex flex-col items-center gap-1 text-[#8A7D6A] md:hidden"
+        className="scroll-hint-arrow -mt-11 mb-8 flex flex-col items-center gap-1 text-[#8A7D6A] md:hidden"
       >
         <span className="text-xs tracking-wide">Гортайте далі</span>
         <IconChevronDown className="h-4 w-4" />
