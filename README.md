@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vykup Paiv — Land Purchase and Rental Website
 
-## Getting Started
+A responsive informational website developed for a business specializing in the purchase and rental of agricultural land shares in Ukraine.
 
-First, run the development server:
+**Live Website:** https://vykup-paiv.vercel.app/
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## About the Project
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The website provides information about land purchase and rental services, explains the cooperation process, and allows landowners to submit requests for further consultation.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The project was developed to give the business a convenient online presence and make it easier for potential clients to contact the owner.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Features
 
-## Learn More
+- Informational sections describing the company's services.
+- Explanation of the land purchase and rental process.
+- Application form for potential clients.
+- Form validation for submitted information.
+- Telegram Bot API integration for delivering applications directly to the business owner.
+- Responsive design for desktop and mobile devices.
+- Mobile navigation and interactive interface elements.
+- FAQ section with expandable answers.
 
-To learn more about Next.js, take a look at the following resources:
+## Technologies Used
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **TypeScript** — programming language with static typing.
+- **Next.js** — React framework using the App Router.
+- **React** — component-based user interface.
+- **Tailwind CSS** — styling and responsive layout.
+- **Telegram Bot API** — application delivery and notifications.
+- **Git and GitHub** — source code management and version control.
+- **Vercel** — website deployment and hosting.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Application Form and Telegram Integration
 
-## Deploy on Vercel
+The website includes a form where visitors can provide their land information and contact details.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+When a form is submitted:
+1. The entered information is validated.
+2. The data is sent to a server-side API route.
+3. The server processes the request and sends the application to the business owner's Telegram chat using the Telegram Bot API.
+4. The website displays a success or error message.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Applications are delivered directly to Telegram and are not stored in a database.
+
+Sensitive API credentials are managed through environment variables.
+
+## My Role
+
+**Role: Sole Developer**
+
+I independently developed the website with the assistance of Claude Code as an AI development tool.
+
+My work included:
+- Understanding the client's requirements.
+- Planning the website structure and functionality.
+- Guiding the development process and reviewing generated code.
+- Implementing and refining website features with AI assistance.
+- Working on responsive design and mobile usability.
+- Integrating the application form with Telegram.
+- Testing functionality and identifying issues.
+- Choosing a free hosting solution based on the client's needs.
+
+## Deployment
+
+The website is deployed on **Vercel using the Free plan**.
+
+The hosting solution was selected after discussing the client's requirements. Since the business needed a website that could be shared through direct links and social media rather than a paid SEO and marketing solution, free hosting was sufficient.
+
+## Development Approach
+
+Claude Code was used as an AI-assisted development tool throughout the project. I defined requirements, made development decisions, reviewed results, tested functionality, and requested improvements when necessary.
+
