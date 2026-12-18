@@ -2,7 +2,7 @@
 
 A responsive informational website developed for a business specializing in the purchase and rental of agricultural land shares in Ukraine.
 
-**Live Website:** https://vykup-paiv.vercel.app/
+**Live Website:** [https://vykup-paiv.vercel.app/](https://vykup-paiv.vercel.app/)
 
 ## About the Project
 
@@ -15,7 +15,7 @@ The project was developed to give the business a convenient online presence and 
 - Informational sections describing the company's services.
 - Explanation of the land purchase and rental process.
 - Application form for potential clients.
-- Form validation for submitted information.
+- Client-side and server-side form validation.
 - Telegram Bot API integration for delivering applications directly to the business owner.
 - Responsive design for desktop and mobile devices.
 - Mobile navigation and interactive interface elements.
@@ -36,6 +36,7 @@ The project was developed to give the business a convenient online presence and 
 The website includes a form where visitors can provide their land information and contact details.
 
 When a form is submitted:
+
 1. The entered information is validated.
 2. The data is sent to a server-side API route.
 3. The server processes the request and sends the application to the business owner's Telegram chat using the Telegram Bot API.
@@ -52,6 +53,7 @@ Sensitive API credentials are managed through environment variables.
 I independently developed the website with the assistance of Claude Code as an AI development tool.
 
 My work included:
+
 - Understanding the client's requirements.
 - Planning the website structure and functionality.
 - Guiding the development process and reviewing generated code.
@@ -70,4 +72,3 @@ The hosting solution was selected after discussing the client's requirements. Si
 ## Development Approach
 
 Claude Code was used as an AI-assisted development tool throughout the project. I defined requirements, made development decisions, reviewed results, tested functionality, and requested improvements when necessary.
-
